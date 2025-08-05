@@ -1,0 +1,87 @@
+/* Reset some default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Page background */
+body {
+  background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Centered card container */
+.container {
+  background: #5400fc;
+  padding: 2rem 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 400px;
+  max-width: 90%;
+  transition: all 0.3s ease-in-out;
+  color: white;
+}
+
+.container:hover {
+  transform: scale(1.02);
+}
+
+/* Heading */
+.container h1 {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* File input */
+input[type="file"] {
+  display: block;
+  margin: 1rem auto;
+  padding: 10px;
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  background-color: #0ed7ff;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1.2rem;
+}
+
+/* Submit Button */
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  background: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #fd742f;
+}
+
+/* Add subtle animation on upload */
+input[type="file"]:hover {
+  background-color: #e3f2fd;
+}
+
+/* Responsive tweaks */
+@media (max-width: 500px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .container h1 {
+    font-size: 1.2rem;
+  }
+}

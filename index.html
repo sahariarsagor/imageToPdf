@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to pdf converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Image to PDF Converter</h1>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <input type="file" name="images" id="images" multiple accept="image/*" />
+            <button type="submit">Convert to PDF</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            const files = document.getElementById('images').files;
+            for (let file of files) {
+                formData.append('images', file);
+            }
+
+            const response = await fetch('http://localhost:3000/convert', {
+                method: 'POST',
+                body: formData,
+            });
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'output.pdf';
+            a.click();
+        });
+    </script>
+
+</body>
+
+</html>
